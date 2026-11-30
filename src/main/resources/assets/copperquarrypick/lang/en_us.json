@@ -1,0 +1,10 @@
+{
+  "item.copperquarrypick.copper_quarry_pick": "Copper Quarry Pick",
+  "tooltip.copperquarrypick.stage.fresh": "Fresh",
+  "tooltip.copperquarrypick.stage.exposed": "Exposed",
+  "tooltip.copperquarrypick.stage.weathered": "Weathered",
+  "tooltip.copperquarrypick.stage.oxidized": "Oxidized",
+  "tooltip.copperquarrypick.drops": "Stone drops: %s per block",
+  "tooltip.copperquarrypick.waxed": "Waxed",
+  "tooltip.copperquarrypick.progress": "Oxidizing: %s/%s blocks"
+}

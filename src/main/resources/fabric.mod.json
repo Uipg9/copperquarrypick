@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "copperquarrypick",
+	"version": "${version}",
+	"name": "Copper Quarry Pick",
+	"description": "A copper pick that makes stone drop 2-4 cobble per block. It oxidizes as you mine: wax it with honeycomb, scrape it with an axe.",
+	"authors": [
+		"Uipg9"
+	],
+	"contact": {
+		"homepage": "https://github.com/Uipg9/copperquarrypick",
+		"sources": "https://github.com/Uipg9/copperquarrypick"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/copperquarrypick/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.brian.copperquarrypick.Copperquarrypick"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_dependency}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
