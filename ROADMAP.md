@@ -8,5 +8,8 @@
 - [x] Real textures and icon (Brian, 2026-11-30)
 - [ ] In-game check: drops, silk touch, stage change, wax/scrape crafting, model switching (not run locally)
 
+## Accepted behavior
+- Placed cobble/andesite etc. can be re-mined for 2-4x (accepted: cobble is renewable).
+
 ## Ideas
 - Advancement for fully oxidizing a pick

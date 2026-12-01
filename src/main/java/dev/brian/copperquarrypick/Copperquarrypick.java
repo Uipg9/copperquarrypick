@@ -10,6 +10,7 @@ public class Copperquarrypick implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModComponents.initialize();
+		ModConfig.initialize();
 		ModItems.initialize();
 		ModRecipes.initialize();
 		QuarryBreakHandler.register();

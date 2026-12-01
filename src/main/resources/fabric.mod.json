@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"dev.brian.copperquarrypick.Copperquarrypick"
+		],
+		"fabric-client-gametest": [
+			"dev.brian.copperquarrypick.client.CopperquarrypickClientGameTest"
 		]
 	},
 	"depends": {

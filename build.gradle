@@ -18,10 +18,21 @@ repositories {
 }
 
 loom {
+	splitEnvironmentSourceSets()
+
 	mods {
 		"copperquarrypick" {
 			sourceSet sourceSets.main
+			sourceSet sourceSets.client
 		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = false
+		enableClientGameTests = true
+		eula = true
 	}
 }
 

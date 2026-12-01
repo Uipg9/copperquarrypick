@@ -34,13 +34,24 @@ class QuarryOxidationTest {
 	}
 
 	@Test
-	void advancesOneStageEvery250Blocks() {
-		var o = mine(QuarryOxidation.NEW, 249);
+	void advancesOneStageEvery120Blocks() {
+		assertEquals(120, QuarryOxidation.BLOCKS_PER_STAGE);
+		var o = mine(QuarryOxidation.NEW, 119);
 		assertEquals(0, o.stage());
-		assertEquals(249, o.mined());
+		assertEquals(119, o.mined());
 		o = o.afterMine();
 		assertEquals(1, o.stage());
 		assertEquals(0, o.mined());
+		assertEquals(1, mine(QuarryOxidation.NEW, 120).stage());
+		assertEquals(2, mine(QuarryOxidation.NEW, 240).stage());
+		assertEquals(QuarryOxidation.OXIDIZED, mine(QuarryOxidation.NEW, 360).stage());
+	}
+
+	@Test
+	void allStagesAreReachableWithinOnePicksDurability() {
+		// The pick overrides ToolMaterial.COPPER's 190 durability; oxidation, not wear, is the main limit.
+		assertEquals(1500, QuarryOxidation.MAX_DURABILITY);
+		assertTrue(QuarryOxidation.BLOCKS_PER_STAGE * QuarryOxidation.OXIDIZED < QuarryOxidation.MAX_DURABILITY);
 	}
 
 	@Test

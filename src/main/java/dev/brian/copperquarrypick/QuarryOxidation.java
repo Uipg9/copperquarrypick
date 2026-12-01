@@ -10,7 +10,9 @@ package dev.brian.copperquarrypick;
 public record QuarryOxidation(int stage, int mined, boolean waxed) {
 	public static final int FRESH = 0;
 	public static final int OXIDIZED = 3;
-	public static final int BLOCKS_PER_STAGE = 250;
+	public static final int BLOCKS_PER_STAGE = 120;
+	/** Overrides ToolMaterial.COPPER durability (190) so oxidation, not wear, limits the pick. */
+	public static final int MAX_DURABILITY = 1500;
 	public static final QuarryOxidation NEW = new QuarryOxidation(FRESH, 0, false);
 
 	private static final int[] MIN_DROPS = {2, 2, 1, 1};

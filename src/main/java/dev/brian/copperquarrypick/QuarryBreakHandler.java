@@ -1,9 +1,6 @@
 package dev.brian.copperquarrypick;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -19,34 +16,23 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Extra stone drops. The tool is snapshotted in BEFORE (it may break while mining the block),
- * then AFTER spawns (roll - 1) more copies of the block's normal drops and advances oxidation.
+ * Extra stone drops. AFTER spawns (roll - 1) more copies of the block's normal drops and advances oxidation.
+ * Fabric fires AFTER just before Block.destroy inside ServerPlayerGameMode.destroyBlock, i.e. before
+ * vanilla copies and damages the main-hand tool, so the held pick is still intact (no BEFORE snapshot).
  */
 public final class QuarryBreakHandler {
 	public static final TagKey<Block> QUARRY_STONE = TagKey.create(Registries.BLOCK, Copperquarrypick.id("quarry_stone"));
-
-	private static final Map<UUID, ItemStack> TOOL_SNAPSHOT = new HashMap<>();
 
 	private QuarryBreakHandler() {
 	}
 
 	public static void register() {
-		PlayerBlockBreakEvents.BEFORE.register(QuarryBreakHandler::before);
 		PlayerBlockBreakEvents.AFTER.register(QuarryBreakHandler::after);
-		PlayerBlockBreakEvents.CANCELED.register((level, player, pos, state, be) -> TOOL_SNAPSHOT.remove(player.getUUID()));
-	}
-
-	private static boolean before(Level level, Player player, BlockPos pos, BlockState state, BlockEntity be) {
-		ItemStack held = player.getMainHandItem();
-		if (!level.isClientSide() && held.is(ModItems.COPPER_QUARRY_PICK)) {
-			TOOL_SNAPSHOT.put(player.getUUID(), held.copy());
-		}
-		return true;
 	}
 
 	private static void after(Level level, Player player, BlockPos pos, BlockState state, BlockEntity be) {
-		ItemStack tool = TOOL_SNAPSHOT.remove(player.getUUID());
-		if (tool == null || !(level instanceof ServerLevel serverLevel) || player.isCreative()) {
+		ItemStack tool = player.getMainHandItem();
+		if (!tool.is(ModItems.COPPER_QUARRY_PICK) || !(level instanceof ServerLevel serverLevel) || player.isCreative()) {
 			return;
 		}
 		if (!state.is(QUARRY_STONE) || !player.hasCorrectToolForDrops(state) || hasSilkTouch(serverLevel, tool)) {
@@ -62,14 +48,9 @@ public final class QuarryBreakHandler {
 				}
 			}
 		}
-		// The live stack is gone if the pick broke on this block; nothing to oxidize then.
-		ItemStack live = player.getMainHandItem();
-		if (live.is(ModItems.COPPER_QUARRY_PICK)) {
-			QuarryOxidation current = ModComponents.read(live);
-			QuarryOxidation next = current.afterMine();
-			if (!next.equals(current)) {
-				ModComponents.write(live, next);
-			}
+		QuarryOxidation next = oxidation.afterMine();
+		if (!next.equals(oxidation)) {
+			ModComponents.write(tool, next);
 		}
 	}
 
